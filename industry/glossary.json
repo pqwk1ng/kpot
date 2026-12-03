@@ -1,0 +1,299 @@
+{
+ "entries": [
+  {
+   "standard": "BTS",
+   "variants": [
+    "방탄소년단"
+   ]
+  },
+  {
+   "standard": "BLACKPINK",
+   "variants": [
+    "블랙핑크",
+    "布莱克平克"
+   ]
+  },
+  {
+   "standard": "aespa",
+   "variants": [
+    "에스파",
+    "埃斯帕",
+    "艾斯帕"
+   ]
+  },
+  {
+   "standard": "IVE",
+   "variants": [
+    "아이브"
+   ]
+  },
+  {
+   "standard": "SEVENTEEN",
+   "variants": [
+    "세븐틴",
+    "塞文廷",
+    "塞文汀"
+   ]
+  },
+  {
+   "standard": "Stray Kids",
+   "variants": [
+    "스트레이 키즈",
+    "스트레이키즈",
+    "流浪儿童",
+    "流浪孩子",
+    "街童"
+   ]
+  },
+  {
+   "standard": "NewJeans",
+   "variants": [
+    "뉴진스",
+    "新牛仔裤",
+    "新吉恩斯"
+   ]
+  },
+  {
+   "standard": "LE SSERAFIM",
+   "variants": [
+    "르세라핌",
+    "勒塞拉菲姆",
+    "卢塞拉菲姆"
+   ]
+  },
+  {
+   "standard": "(G)I-DLE",
+   "variants": [
+    "(여자)아이들"
+   ]
+  },
+  {
+   "standard": "TXT",
+   "variants": [
+    "투모로우바이투게더"
+   ]
+  },
+  {
+   "standard": "ENHYPEN",
+   "variants": [
+    "엔하이픈",
+    "恩海芬"
+   ]
+  },
+  {
+   "standard": "ATEEZ",
+   "variants": [
+    "에이티즈",
+    "艾提兹"
+   ]
+  },
+  {
+   "standard": "NCT",
+   "variants": [
+    "엔시티"
+   ]
+  },
+  {
+   "standard": "RIIZE",
+   "variants": [
+    "라이즈",
+    "赖兹"
+   ]
+  },
+  {
+   "standard": "ZEROBASEONE",
+   "variants": [
+    "제로베이스원"
+   ]
+  },
+  {
+   "standard": "ILLIT",
+   "variants": [
+    "아일릿",
+    "艾利特"
+   ]
+  },
+  {
+   "standard": "Hearts2Hearts",
+   "variants": [
+    "하츠투하츠"
+   ]
+  },
+  {
+   "standard": "KiiiKiii",
+   "variants": [
+    "키키"
+   ]
+  },
+  {
+   "standard": "A2O LITE",
+   "variants": []
+  },
+  {
+   "standard": "TWICE",
+   "variants": [
+    "트와이스",
+    "特瓦伊斯"
+   ]
+  },
+  {
+   "standard": "Red Velvet",
+   "variants": [
+    "레드벨벳",
+    "红色天鹅绒"
+   ]
+  },
+  {
+   "standard": "ITZY",
+   "variants": [
+    "있지"
+   ]
+  },
+  {
+   "standard": "NMIXX",
+   "variants": [
+    "엔믹스",
+    "恩米克斯"
+   ]
+  },
+  {
+   "standard": "BABYMONSTER",
+   "variants": [
+    "베이비몬스터",
+    "婴儿怪兽",
+    "宝宝怪兽"
+   ]
+  },
+  {
+   "standard": "BOYNEXTDOOR",
+   "variants": [
+    "보이넥스트도어",
+    "隔壁男孩"
+   ]
+  },
+  {
+   "standard": "TWS",
+   "variants": [
+    "투어스",
+    "图尔斯"
+   ]
+  },
+  {
+   "standard": "EXO",
+   "variants": [
+    "엑소",
+    "埃克索"
+   ]
+  },
+  {
+   "standard": "SHINee",
+   "variants": [
+    "샤이니",
+    "夏伊尼"
+   ]
+  },
+  {
+   "standard": "BIGBANG",
+   "variants": [
+    "빅뱅"
+   ]
+  },
+  {
+   "standard": "IU",
+   "variants": [
+    "아이유",
+    "艾尤"
+   ]
+  },
+  {
+   "standard": "SM",
+   "variants": [
+    "SM엔터테인먼트"
+   ]
+  },
+  {
+   "standard": "YG",
+   "variants": [
+    "YG엔터테인먼트"
+   ]
+  },
+  {
+   "standard": "JYP",
+   "variants": [
+    "JYP엔터테인먼트"
+   ]
+  },
+  {
+   "standard": "HYBE",
+   "variants": [
+    "하이브"
+   ]
+  },
+  {
+   "standard": "宁宁",
+   "variants": [
+    "닝닝",
+    "凝凝"
+   ]
+  },
+  {
+   "standard": "Karina",
+   "variants": [
+    "카리나",
+    "卡琳娜",
+    "卡丽娜"
+   ]
+  },
+  {
+   "standard": "Giselle",
+   "variants": [
+    "지젤",
+    "吉赛尔",
+    "吉泽尔"
+   ]
+  },
+  {
+   "standard": "宋雨琦",
+   "variants": [
+    "송우기",
+    "宋雨奇",
+    "宋宇奇"
+   ]
+  },
+  {
+   "standard": "赵美延",
+   "variants": [
+    "미연",
+    "米延"
+   ]
+  },
+  {
+   "standard": "田小娟",
+   "variants": [
+    "소연"
+   ]
+  },
+  {
+   "standard": "叶舒华",
+   "variants": [
+    "슈화"
+   ]
+  },
+  {
+   "standard": "柾国",
+   "variants": [
+    "정국",
+    "郑国",
+    "正国"
+   ]
+  },
+  {
+   "standard": "智旻",
+   "variants": [
+    "지민",
+    "智敏"
+   ]
+  }
+ ],
+ "note": "KPOT 直通模式的译名表：机器翻译（Argos）出标题后，按 variants → standard 逐条替换。standard 用中国 K-pop 媒体的通行写法（多为官方拉丁名）；variants 收三类：韩文名漏网未译、直译翻车、常见音译误写。改这份文件不需要改代码，重新部署即生效。顺序按 variants 长度从长到短执行。"
+}

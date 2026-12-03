@@ -1,0 +1,1089 @@
+{
+  "$comment": "KPOT 信源：首次启动时导入（scripts/seed.ts），已存在的不会被覆盖。之后在后台“信源”里新建、修改和暂停。字段说明见 docs/customize.md。本文件为 2026-11-29 核实后的启用集（13 条原有 + 37 条 YouTube 官方频道 RSS）；已停用/落选信源的结论见 ~/workspace/kpot/SOURCES_NOTES.md。注意：YouTube 频道在服务器出口可达性上有已知阻塞（需 EGRESS_PROXY_URL），见 SOURCES_NOTES 第三轮。",
+  "sources": [
+    {
+      "id": "rss-soompi",
+      "name": "Soompi",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://www.soompi.com/feed",
+        "_aihot": {
+          "initialBackfillLimit": 8
+        }
+      },
+      "tier": "T1_5",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 30,
+      "tags": [
+        "媒体",
+        "英文"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "rss-soompi-music",
+      "name": "Soompi Music",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://www.soompi.com/category/music/feed",
+        "_aihot": {
+          "initialBackfillLimit": 8
+        }
+      },
+      "tier": "T1_5",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 30,
+      "tags": [
+        "媒体",
+        "英文",
+        "音乐"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "rss-koreaboo",
+      "name": "Koreaboo",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://www.koreaboo.com/feed/",
+        "_aihot": {
+          "initialBackfillLimit": 8
+        }
+      },
+      "tier": "T2",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 60,
+      "tags": [
+        "媒体",
+        "英文"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "rss-billboard",
+      "name": "Billboard",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://www.billboard.com/feed/",
+        "_aihot": {
+          "initialBackfillLimit": 8
+        }
+      },
+      "tier": "T1",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 60,
+      "tags": [
+        "榜单",
+        "官方"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "rss-hellokpop",
+      "name": "hellokpop",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://www.hellokpop.com/feed/",
+        "_aihot": {
+          "initialBackfillLimit": 8
+        }
+      },
+      "tier": "T2",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 120,
+      "tags": [
+        "媒体",
+        "英文"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "web-sm-newsroom",
+      "name": "SM Entertainment Newsroom",
+      "kind": "web_list",
+      "config": {
+        "url": "https://www.smentertainment.com/newsroom/",
+        "parseMode": "html",
+        "_aihot": {
+          "initialBackfillLimit": 8
+        },
+        "itemSelector": ".news-item",
+        "linkSelector": "a",
+        "titleSelector": "h2",
+        "publishedAtSelector": ".date"
+      },
+      "tier": "T1",
+      "owner_entity_id": "sm",
+      "participation_mode": "editorial",
+      "interval_minutes": 5,
+      "tags": [
+        "官方",
+        "公司"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "web-yg-news",
+      "name": "YG Entertainment News",
+      "kind": "web_list",
+      "config": {
+        "url": "https://www.ygfamily.com/en/news/report",
+        "parseMode": "html",
+        "_aihot": {
+          "initialBackfillLimit": 8
+        },
+        "itemSelector": ".notice_list.report li",
+        "linkSelector": "a",
+        "titleSelector": "p",
+        "publishedAtSelector": ".date"
+      },
+      "tier": "T1",
+      "owner_entity_id": "yg",
+      "participation_mode": "editorial",
+      "interval_minutes": 5,
+      "tags": [
+        "官方",
+        "公司"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "web-jyp-news",
+      "name": "JYP Entertainment News",
+      "kind": "web_list",
+      "config": {
+        "url": "https://www.jype.com/ko/board/ir-news",
+        "parseMode": "html",
+        "_aihot": {
+          "initialBackfillLimit": 8
+        },
+        "ingestNoiseFilter": {
+          "dropMarkers": ["주주총회", "사업보고서", "분기보고서", "반기보고서", "감사보고서", "주요사항보고서", "사외이사", "배당", "유상증자", "무상증자", "전환사채", "임원변동", "주식매수선택권", "shareholders' meeting", "annual general meeting", "dividend", "quarterly report", "annual report"]
+        },
+        "itemSelector": ".notice_list_wrap li",
+        "linkSelector": "a",
+        "titleSelector": "strong",
+        "publishedAtSelector": ".notice_date_item p"
+      },
+      "tier": "T1",
+      "owner_entity_id": "jyp",
+      "participation_mode": "editorial",
+      "interval_minutes": 5,
+      "tags": [
+        "官方",
+        "公司"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "web-circle-chart",
+      "name": "Circle Chart",
+      "kind": "json_list",
+      "config": {
+        "url": "https://circlechart.kr/data/api/article/list?sgenre=kpop&pageNo=1",
+        "mode": "json_api",
+        "method": "POST",
+        "bodyJson": {},
+        "itemsPath": "List",
+        "itemsObjectValues": true,
+        "titlePaths": [
+          "title"
+        ],
+        "summaryPaths": [
+          "contents"
+        ],
+        "publishedAtPath": "sys_date",
+        "externalIdPath": "seq_ww_article",
+        "urlTemplate": "https://circlechart.kr/page_article/view.circle?sgenre=kpop&idx={seq_ww_article}",
+        "_aihot": {
+          "initialBackfillLimit": 8
+        }
+      },
+      "tier": "T1",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 5,
+      "tags": [
+        "榜单",
+        "官方"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "rss-yonhap",
+      "name": "Yonhap News Agency",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://www.yna.co.kr/rss/entertainment.xml",
+        "_aihot": {
+          "initialBackfillLimit": 8
+        }
+      },
+      "tier": "T1_5",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 10,
+      "tags": [
+        "媒体",
+        "韩文",
+        "通讯社"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "rss-tvreport",
+      "name": "TV Report",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://www.tvreport.co.kr/rss",
+        "_aihot": {
+          "initialBackfillLimit": 8
+        }
+      },
+      "tier": "T2",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 30,
+      "tags": [
+        "媒体",
+        "韩文"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "rss-kpoppost",
+      "name": "KpopPost",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://www.kpoppost.com/feed/",
+        "_aihot": {
+          "initialBackfillLimit": 8
+        }
+      },
+      "tier": "T2",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 60,
+      "tags": [
+        "媒体",
+        "英文"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "rss-theseoulstory",
+      "name": "The Seoul Story",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://www.theseoulstory.com/feed/",
+        "_aihot": {
+          "initialBackfillLimit": 8
+        }
+      },
+      "tier": "T2",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 120,
+      "tags": [
+        "媒体",
+        "英文"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "yt-smtown",
+      "name": "SMTOWN",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://www.youtube.com/feeds/videos.xml?channel_id=UCEf_Bc-KVd7onSeifS3py9g",
+        "_aihot": {
+          "initialBackfillLimit": 8
+        }
+      },
+      "tier": "T1",
+      "owner_entity_id": "sm",
+      "participation_mode": "editorial",
+      "interval_minutes": 60,
+      "tags": [
+        "视频",
+        "官方"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "yt-hybe-labels",
+      "name": "HYBE LABELS",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://www.youtube.com/feeds/videos.xml?channel_id=UC3IZKseVpdzPSBaWxBxundA",
+        "_aihot": {
+          "initialBackfillLimit": 8
+        }
+      },
+      "tier": "T1",
+      "owner_entity_id": "hybe",
+      "participation_mode": "editorial",
+      "interval_minutes": 60,
+      "tags": [
+        "视频",
+        "官方"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "yt-jyp-entertainment",
+      "name": "JYP Entertainment",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://www.youtube.com/feeds/videos.xml?channel_id=UCaO6TYtlC8U5ttz62hTrZgg",
+        "_aihot": {
+          "initialBackfillLimit": 8
+        }
+      },
+      "tier": "T1",
+      "owner_entity_id": "jyp",
+      "participation_mode": "editorial",
+      "interval_minutes": 60,
+      "tags": [
+        "视频",
+        "官方"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "yt-yg-entertainment",
+      "name": "YG ENTERTAINMENT",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://www.youtube.com/feeds/videos.xml?channel_id=UCQi67q4kGdmnJaRzX81uK5g",
+        "_aihot": {
+          "initialBackfillLimit": 8
+        }
+      },
+      "tier": "T1",
+      "owner_entity_id": "yg",
+      "participation_mode": "editorial",
+      "interval_minutes": 60,
+      "tags": [
+        "视频",
+        "官方"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "yt-a2o-world",
+      "name": "A2O WORLD",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://www.youtube.com/feeds/videos.xml?channel_id=UCn-SYb1TUz-1itK_uz4imUA",
+        "_aihot": {
+          "initialBackfillLimit": 8
+        }
+      },
+      "tier": "T1",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 60,
+      "tags": [
+        "视频",
+        "官方"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "yt-bts",
+      "name": "BTS",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://www.youtube.com/feeds/videos.xml?channel_id=UCLkAepWjdylmXSltofFvsYQ",
+        "_aihot": {
+          "initialBackfillLimit": 8
+        }
+      },
+      "tier": "T1",
+      "owner_entity_id": "bts",
+      "participation_mode": "editorial",
+      "interval_minutes": 60,
+      "tags": [
+        "视频",
+        "官方"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "yt-blackpink",
+      "name": "BLACKPINK",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://www.youtube.com/feeds/videos.xml?channel_id=UCOmHUn--16B90oW2L6FRR3A",
+        "_aihot": {
+          "initialBackfillLimit": 8
+        }
+      },
+      "tier": "T1",
+      "owner_entity_id": "blackpink",
+      "participation_mode": "editorial",
+      "interval_minutes": 60,
+      "tags": [
+        "视频",
+        "官方"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "yt-aespa",
+      "name": "aespa",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://www.youtube.com/feeds/videos.xml?channel_id=UC9GtSLeksfK4yuJ_g1lgQbg",
+        "_aihot": {
+          "initialBackfillLimit": 8
+        }
+      },
+      "tier": "T1",
+      "owner_entity_id": "aespa",
+      "participation_mode": "editorial",
+      "interval_minutes": 60,
+      "tags": [
+        "视频",
+        "官方"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "yt-ive",
+      "name": "IVE",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://www.youtube.com/feeds/videos.xml?channel_id=UC-Fnix71vRP64WXeo0ikd0Q",
+        "_aihot": {
+          "initialBackfillLimit": 8
+        }
+      },
+      "tier": "T1",
+      "owner_entity_id": "ive",
+      "participation_mode": "editorial",
+      "interval_minutes": 60,
+      "tags": [
+        "视频",
+        "官方"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "yt-seventeen",
+      "name": "SEVENTEEN",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://www.youtube.com/feeds/videos.xml?channel_id=UCfkXDY7vwkcJ8ddFGz8KusA",
+        "_aihot": {
+          "initialBackfillLimit": 8
+        }
+      },
+      "tier": "T1",
+      "owner_entity_id": "seventeen",
+      "participation_mode": "editorial",
+      "interval_minutes": 60,
+      "tags": [
+        "视频",
+        "官方"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "yt-stray-kids",
+      "name": "Stray Kids",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://www.youtube.com/feeds/videos.xml?channel_id=UC9rMiEjNaCSsebs31MRDCRA",
+        "_aihot": {
+          "initialBackfillLimit": 8
+        }
+      },
+      "tier": "T1",
+      "owner_entity_id": "stray-kids",
+      "participation_mode": "editorial",
+      "interval_minutes": 60,
+      "tags": [
+        "视频",
+        "官方"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "yt-newjeans",
+      "name": "NewJeans",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://www.youtube.com/feeds/videos.xml?channel_id=UCMki_UkHb4qSc0qyEcOHHJw",
+        "_aihot": {
+          "initialBackfillLimit": 8
+        }
+      },
+      "tier": "T1",
+      "owner_entity_id": "newjeans",
+      "participation_mode": "editorial",
+      "interval_minutes": 60,
+      "tags": [
+        "视频",
+        "官方"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "yt-le-sserafim",
+      "name": "LE SSERAFIM",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://www.youtube.com/feeds/videos.xml?channel_id=UCs-QBT4qkj_YiQw1ZntDO3g",
+        "_aihot": {
+          "initialBackfillLimit": 8
+        }
+      },
+      "tier": "T1",
+      "owner_entity_id": "le-sserafim",
+      "participation_mode": "editorial",
+      "interval_minutes": 60,
+      "tags": [
+        "视频",
+        "官方"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "yt-gidle",
+      "name": "(G)I-DLE",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://www.youtube.com/feeds/videos.xml?channel_id=UCritGVo7pLJLUS8wEu32vow",
+        "_aihot": {
+          "initialBackfillLimit": 8
+        }
+      },
+      "tier": "T1",
+      "owner_entity_id": "gidle",
+      "participation_mode": "editorial",
+      "interval_minutes": 60,
+      "tags": [
+        "视频",
+        "官方"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "yt-txt",
+      "name": "TXT",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://www.youtube.com/feeds/videos.xml?channel_id=UCtiObj3CsEAdNU6ZPWDsddQ",
+        "_aihot": {
+          "initialBackfillLimit": 8
+        }
+      },
+      "tier": "T1",
+      "owner_entity_id": "txt",
+      "participation_mode": "editorial",
+      "interval_minutes": 60,
+      "tags": [
+        "视频",
+        "官方"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "yt-enhypen",
+      "name": "ENHYPEN",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://www.youtube.com/feeds/videos.xml?channel_id=UCArLZtok93cO5R9RI4_Y5Jw",
+        "_aihot": {
+          "initialBackfillLimit": 8
+        }
+      },
+      "tier": "T1",
+      "owner_entity_id": "enhypen",
+      "participation_mode": "editorial",
+      "interval_minutes": 60,
+      "tags": [
+        "视频",
+        "官方"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "yt-ateez",
+      "name": "ATEEZ",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://www.youtube.com/feeds/videos.xml?channel_id=UC2e4Ukj5Pfr7cb3KpJAFBdQ",
+        "_aihot": {
+          "initialBackfillLimit": 8
+        }
+      },
+      "tier": "T1",
+      "owner_entity_id": "ateez",
+      "participation_mode": "editorial",
+      "interval_minutes": 60,
+      "tags": [
+        "视频",
+        "官方"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "yt-nct",
+      "name": "NCT",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://www.youtube.com/feeds/videos.xml?channel_id=UC2G3s1ooMBdmY6ICBHtEesQ",
+        "_aihot": {
+          "initialBackfillLimit": 8
+        }
+      },
+      "tier": "T1",
+      "owner_entity_id": "nct",
+      "participation_mode": "editorial",
+      "interval_minutes": 60,
+      "tags": [
+        "视频",
+        "官方"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "yt-nct-dream",
+      "name": "NCT DREAM",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://www.youtube.com/feeds/videos.xml?channel_id=UCXURHJRGr4-EB3l87kcbElw",
+        "_aihot": {
+          "initialBackfillLimit": 8
+        }
+      },
+      "tier": "T1",
+      "owner_entity_id": "nct",
+      "participation_mode": "editorial",
+      "interval_minutes": 60,
+      "tags": [
+        "视频",
+        "官方"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "yt-nct-127",
+      "name": "NCT 127",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://www.youtube.com/feeds/videos.xml?channel_id=UCk2E0dbAyEJWnrN2bbQOcbg",
+        "_aihot": {
+          "initialBackfillLimit": 8
+        }
+      },
+      "tier": "T1",
+      "owner_entity_id": "nct",
+      "participation_mode": "editorial",
+      "interval_minutes": 60,
+      "tags": [
+        "视频",
+        "官方"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "yt-nct-wish",
+      "name": "NCT WISH",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://www.youtube.com/feeds/videos.xml?channel_id=UCiZqWVAeChfqlom5ZPR3ZJA",
+        "_aihot": {
+          "initialBackfillLimit": 8
+        }
+      },
+      "tier": "T1",
+      "owner_entity_id": "nct",
+      "participation_mode": "editorial",
+      "interval_minutes": 60,
+      "tags": [
+        "视频",
+        "官方"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "yt-riize",
+      "name": "RIIZE",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://www.youtube.com/feeds/videos.xml?channel_id=UCdVD0MsYecQaIE5Ru-pOIQQ",
+        "_aihot": {
+          "initialBackfillLimit": 8
+        }
+      },
+      "tier": "T1",
+      "owner_entity_id": "riize",
+      "participation_mode": "editorial",
+      "interval_minutes": 60,
+      "tags": [
+        "视频",
+        "官方"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "yt-zerobaseone",
+      "name": "ZEROBASEONE",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://www.youtube.com/feeds/videos.xml?channel_id=UCSAp0Yl9S0Zq5uDqE6im_XQ",
+        "_aihot": {
+          "initialBackfillLimit": 8
+        }
+      },
+      "tier": "T1",
+      "owner_entity_id": "zerobaseone",
+      "participation_mode": "editorial",
+      "interval_minutes": 60,
+      "tags": [
+        "视频",
+        "官方"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "yt-illit",
+      "name": "ILLIT",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://www.youtube.com/feeds/videos.xml?channel_id=UCEpFoWeCMCo5z3EvWaz6hQQ",
+        "_aihot": {
+          "initialBackfillLimit": 8
+        }
+      },
+      "tier": "T1",
+      "owner_entity_id": "illit",
+      "participation_mode": "editorial",
+      "interval_minutes": 60,
+      "tags": [
+        "视频",
+        "官方"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "yt-hearts2hearts",
+      "name": "Hearts2Hearts",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://www.youtube.com/feeds/videos.xml?channel_id=UC7Q3HUnJA3nvjZR2JeMn2Cw",
+        "_aihot": {
+          "initialBackfillLimit": 8
+        }
+      },
+      "tier": "T1",
+      "owner_entity_id": "hearts2hearts",
+      "participation_mode": "editorial",
+      "interval_minutes": 60,
+      "tags": [
+        "视频",
+        "官方"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "yt-kiiikiii",
+      "name": "KiiiKiii",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://www.youtube.com/feeds/videos.xml?channel_id=UCaHwGJXFb28TekZMf7iFg5Q",
+        "_aihot": {
+          "initialBackfillLimit": 8
+        }
+      },
+      "tier": "T1",
+      "owner_entity_id": "kiiikiii",
+      "participation_mode": "editorial",
+      "interval_minutes": 60,
+      "tags": [
+        "视频",
+        "官方"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "yt-a2o-lite",
+      "name": "A2O LITE",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://www.youtube.com/feeds/videos.xml?channel_id=UCw98hcIDLRffhOC1_ttd4Zg",
+        "_aihot": {
+          "initialBackfillLimit": 8
+        }
+      },
+      "tier": "T1",
+      "owner_entity_id": "a2o-lite",
+      "participation_mode": "editorial",
+      "interval_minutes": 60,
+      "tags": [
+        "视频",
+        "官方"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "yt-twice",
+      "name": "TWICE",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://www.youtube.com/feeds/videos.xml?channel_id=UCzgxx_DM2Dcb9Y1spb9mUJA",
+        "_aihot": {
+          "initialBackfillLimit": 8
+        }
+      },
+      "tier": "T1",
+      "owner_entity_id": "twice",
+      "participation_mode": "editorial",
+      "interval_minutes": 60,
+      "tags": [
+        "视频",
+        "官方"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "yt-red-velvet",
+      "name": "Red Velvet",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://www.youtube.com/feeds/videos.xml?channel_id=UCk9GmdlDTBfgGRb7vXeRMoQ",
+        "_aihot": {
+          "initialBackfillLimit": 8
+        }
+      },
+      "tier": "T1",
+      "owner_entity_id": "red-velvet",
+      "participation_mode": "editorial",
+      "interval_minutes": 60,
+      "tags": [
+        "视频",
+        "官方"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "yt-itzy",
+      "name": "ITZY",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://www.youtube.com/feeds/videos.xml?channel_id=UCDhM2k2Cua-JdobAh5moMFg",
+        "_aihot": {
+          "initialBackfillLimit": 8
+        }
+      },
+      "tier": "T1",
+      "owner_entity_id": "itzy",
+      "participation_mode": "editorial",
+      "interval_minutes": 60,
+      "tags": [
+        "视频",
+        "官方"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "yt-nmixx",
+      "name": "NMIXX",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://www.youtube.com/feeds/videos.xml?channel_id=UCnUAyD4t2LkvW68YrDh7fDg",
+        "_aihot": {
+          "initialBackfillLimit": 8
+        }
+      },
+      "tier": "T1",
+      "owner_entity_id": "nmixx",
+      "participation_mode": "editorial",
+      "interval_minutes": 60,
+      "tags": [
+        "视频",
+        "官方"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "yt-babymonster",
+      "name": "BABYMONSTER",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://www.youtube.com/feeds/videos.xml?channel_id=UCqwUnggBBct-AY2lAdI88jQ",
+        "_aihot": {
+          "initialBackfillLimit": 8
+        }
+      },
+      "tier": "T1",
+      "owner_entity_id": "babymonster",
+      "participation_mode": "editorial",
+      "interval_minutes": 60,
+      "tags": [
+        "视频",
+        "官方"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "yt-boynextdoor",
+      "name": "BOYNEXTDOOR",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://www.youtube.com/feeds/videos.xml?channel_id=UChhKBlh_wvspTh5n4mL0b5g",
+        "_aihot": {
+          "initialBackfillLimit": 8
+        }
+      },
+      "tier": "T1",
+      "owner_entity_id": "boynextdoor",
+      "participation_mode": "editorial",
+      "interval_minutes": 60,
+      "tags": [
+        "视频",
+        "官方"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "yt-tws",
+      "name": "TWS",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://www.youtube.com/feeds/videos.xml?channel_id=UC8C6QOPDVYwmuaSBZksefdg",
+        "_aihot": {
+          "initialBackfillLimit": 8
+        }
+      },
+      "tier": "T1",
+      "owner_entity_id": "tws",
+      "participation_mode": "editorial",
+      "interval_minutes": 60,
+      "tags": [
+        "视频",
+        "官方"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "yt-shinee",
+      "name": "SHINee",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://www.youtube.com/feeds/videos.xml?channel_id=UCyPwRgc3gQGqhk6RoGS50Ug",
+        "_aihot": {
+          "initialBackfillLimit": 8
+        }
+      },
+      "tier": "T1",
+      "owner_entity_id": "shinee",
+      "participation_mode": "editorial",
+      "interval_minutes": 60,
+      "tags": [
+        "视频",
+        "官方"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "yt-bigbang",
+      "name": "BIGBANG",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://www.youtube.com/feeds/videos.xml?channel_id=UCzw-C7fNfs018R1FzIKnlaA",
+        "_aihot": {
+          "initialBackfillLimit": 8
+        }
+      },
+      "tier": "T1",
+      "owner_entity_id": "bigbang",
+      "participation_mode": "editorial",
+      "interval_minutes": 60,
+      "tags": [
+        "视频",
+        "官方"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "yt-iu",
+      "name": "IU",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://www.youtube.com/feeds/videos.xml?channel_id=UC3SyT4_WLHzN7JmHQwKQZww",
+        "_aihot": {
+          "initialBackfillLimit": 8
+        }
+      },
+      "tier": "T1",
+      "owner_entity_id": "iu",
+      "participation_mode": "editorial",
+      "interval_minutes": 60,
+      "tags": [
+        "视频",
+        "官方"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    }
+  ]
+}

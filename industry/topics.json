@@ -1,0 +1,308 @@
+{
+  "groups": [
+    {
+      "key": "company",
+      "name": "组合与公司",
+      "blurb": "追踪重点组合、艺人与经纪公司的回归、舞台与动向"
+    },
+    {
+      "key": "field",
+      "name": "方向",
+      "blurb": "按方向深挖：回归、颁奖、榜单……"
+    },
+    {
+      "key": "genre",
+      "name": "内容类型",
+      "blurb": "按内容形式看：新歌、舞台、公告、解读……"
+    }
+  ],
+  "topics": [
+    {
+      "slug": "bts",
+      "name": "BTS",
+      "group": "company",
+      "entityId": "bts",
+      "definition": "BTS 的回归、舞台、榜单、颁奖与官方动态。"
+    },
+    {
+      "slug": "blackpink",
+      "name": "BLACKPINK",
+      "group": "company",
+      "entityId": "blackpink",
+      "definition": "BLACKPINK 的回归、舞台、榜单、颁奖与官方动态。"
+    },
+    {
+      "slug": "aespa",
+      "name": "aespa",
+      "group": "company",
+      "entityId": "aespa",
+      "definition": "aespa 的回归、舞台、榜单、颁奖与官方动态。"
+    },
+    {
+      "slug": "ive",
+      "name": "IVE",
+      "group": "company",
+      "entityId": "ive",
+      "definition": "IVE 的回归、舞台、榜单、颁奖与官方动态。"
+    },
+    {
+      "slug": "seventeen",
+      "name": "SEVENTEEN",
+      "group": "company",
+      "entityId": "seventeen",
+      "definition": "SEVENTEEN 的回归、舞台、榜单、颁奖与官方动态。"
+    },
+    {
+      "slug": "stray-kids",
+      "name": "Stray Kids",
+      "group": "company",
+      "entityId": "stray-kids",
+      "definition": "Stray Kids 的回归、舞台、榜单、颁奖与官方动态。"
+    },
+    {
+      "slug": "newjeans",
+      "name": "NewJeans",
+      "group": "company",
+      "entityId": "newjeans",
+      "definition": "NewJeans 的回归、舞台、榜单、颁奖与官方动态。"
+    },
+    {
+      "slug": "le-sserafim",
+      "name": "LE SSERAFIM",
+      "group": "company",
+      "entityId": "le-sserafim",
+      "definition": "LE SSERAFIM 的回归、舞台、榜单、颁奖与官方动态。"
+    },
+    {
+      "slug": "gidle",
+      "name": "(G)I-DLE",
+      "group": "company",
+      "entityId": "gidle",
+      "definition": "(G)I-DLE 的回归、舞台、榜单、颁奖与官方动态。"
+    },
+    {
+      "slug": "txt",
+      "name": "TXT",
+      "group": "company",
+      "entityId": "txt",
+      "definition": "TXT 的回归、舞台、榜单、颁奖与官方动态。"
+    },
+    {
+      "slug": "enhypen",
+      "name": "ENHYPEN",
+      "group": "company",
+      "entityId": "enhypen",
+      "definition": "ENHYPEN 的回归、舞台、榜单、颁奖与官方动态。"
+    },
+    {
+      "slug": "ateez",
+      "name": "ATEEZ",
+      "group": "company",
+      "entityId": "ateez",
+      "definition": "ATEEZ 的回归、舞台、榜单、颁奖与官方动态。"
+    },
+    {
+      "slug": "nct",
+      "name": "NCT",
+      "group": "company",
+      "entityId": "nct",
+      "definition": "NCT 的回归、舞台、榜单、颁奖与官方动态。"
+    },
+    {
+      "slug": "riize",
+      "name": "RIIZE",
+      "group": "company",
+      "entityId": "riize",
+      "definition": "RIIZE 的回归、舞台、榜单、颁奖与官方动态。"
+    },
+    {
+      "slug": "zerobaseone",
+      "name": "ZEROBASEONE",
+      "group": "company",
+      "entityId": "zerobaseone",
+      "definition": "ZEROBASEONE 的回归、舞台、榜单、颁奖与官方动态。"
+    },
+    {
+      "slug": "illit",
+      "name": "ILLIT",
+      "group": "company",
+      "entityId": "illit",
+      "definition": "ILLIT 的回归、舞台、榜单、颁奖与官方动态。"
+    },
+    {
+      "slug": "hearts2hearts",
+      "name": "Hearts2Hearts",
+      "group": "company",
+      "entityId": "hearts2hearts",
+      "definition": "Hearts2Hearts 的回归、舞台、榜单、颁奖与官方动态。"
+    },
+    {
+      "slug": "kiiikiii",
+      "name": "KiiiKiii",
+      "group": "company",
+      "entityId": "kiiikiii",
+      "definition": "KiiiKiii 的回归、舞台、榜单、颁奖与官方动态。"
+    },
+    {
+      "slug": "a2o-lite",
+      "name": "A2O LITE",
+      "group": "company",
+      "entityId": "a2o-lite",
+      "definition": "A2O LITE 的回归、舞台、榜单、颁奖与官方动态。"
+    },
+    {
+      "slug": "twice",
+      "name": "TWICE",
+      "group": "company",
+      "entityId": "twice",
+      "definition": "TWICE 的回归、舞台、榜单、颁奖与官方动态。"
+    },
+    {
+      "slug": "red-velvet",
+      "name": "Red Velvet",
+      "group": "company",
+      "entityId": "red-velvet",
+      "definition": "Red Velvet 的回归、舞台、榜单、颁奖与官方动态。"
+    },
+    {
+      "slug": "itzy",
+      "name": "ITZY",
+      "group": "company",
+      "entityId": "itzy",
+      "definition": "ITZY 的回归、舞台、榜单、颁奖与官方动态。"
+    },
+    {
+      "slug": "nmixx",
+      "name": "NMIXX",
+      "group": "company",
+      "entityId": "nmixx",
+      "definition": "NMIXX 的回归、舞台、榜单、颁奖与官方动态。"
+    },
+    {
+      "slug": "babymonster",
+      "name": "BABYMONSTER",
+      "group": "company",
+      "entityId": "babymonster",
+      "definition": "BABYMONSTER 的回归、舞台、榜单、颁奖与官方动态。"
+    },
+    {
+      "slug": "boynextdoor",
+      "name": "BOYNEXTDOOR",
+      "group": "company",
+      "entityId": "boynextdoor",
+      "definition": "BOYNEXTDOOR 的回归、舞台、榜单、颁奖与官方动态。"
+    },
+    {
+      "slug": "tws",
+      "name": "TWS",
+      "group": "company",
+      "entityId": "tws",
+      "definition": "TWS 的回归、舞台、榜单、颁奖与官方动态。"
+    },
+    {
+      "slug": "exo",
+      "name": "EXO",
+      "group": "company",
+      "entityId": "exo",
+      "definition": "EXO 的回归、舞台、榜单、颁奖与官方动态。"
+    },
+    {
+      "slug": "shinee",
+      "name": "SHINee",
+      "group": "company",
+      "entityId": "shinee",
+      "definition": "SHINee 的回归、舞台、榜单、颁奖与官方动态。"
+    },
+    {
+      "slug": "bigbang",
+      "name": "BIGBANG",
+      "group": "company",
+      "entityId": "bigbang",
+      "definition": "BIGBANG 的回归、舞台、榜单、颁奖与官方动态。"
+    },
+    {
+      "slug": "iu",
+      "name": "IU",
+      "group": "company",
+      "entityId": "iu",
+      "definition": "IU 的回归、舞台、榜单、颁奖与官方动态。"
+    },
+    {
+      "slug": "sm",
+      "name": "SM Entertainment",
+      "group": "company",
+      "entityId": "sm",
+      "definition": "SM Entertainment 的回归、舞台、榜单、颁奖与官方动态。"
+    },
+    {
+      "slug": "yg",
+      "name": "YG Entertainment",
+      "group": "company",
+      "entityId": "yg",
+      "definition": "YG Entertainment 的回归、舞台、榜单、颁奖与官方动态。"
+    },
+    {
+      "slug": "jyp",
+      "name": "JYP Entertainment",
+      "group": "company",
+      "entityId": "jyp",
+      "definition": "JYP Entertainment 的回归、舞台、榜单、颁奖与官方动态。"
+    },
+    {
+      "slug": "hybe",
+      "name": "HYBE",
+      "group": "company",
+      "entityId": "hybe",
+      "definition": "HYBE 的回归、舞台、榜单、颁奖与官方动态。"
+    },
+    {
+      "slug": "comebacks",
+      "name": "回归",
+      "group": "field",
+      "tags": [
+        "回归",
+        "回归发行"
+      ],
+      "definition": "各组合的新歌、新专辑发行与回归日程。"
+    },
+    {
+      "slug": "awards-season",
+      "name": "颁奖季",
+      "group": "field",
+      "tags": [
+        "颁奖"
+      ],
+      "definition": "MAMA、MMA、金唱片等颁奖典礼的阵容、提名与获奖。"
+    },
+    {
+      "slug": "charts-records",
+      "name": "榜单纪录",
+      "group": "field",
+      "tags": [
+        "榜单纪录",
+        "销量认证"
+      ],
+      "definition": "Circle、Hanteo、Billboard 等榜单的成绩、纪录与销量认证。"
+    },
+    {
+      "slug": "music-shows",
+      "name": "打歌舞台",
+      "group": "genre",
+      "tags": [
+        "打歌舞台",
+        "一位"
+      ],
+      "definition": "音乐银行、音乐中心、人气歌谣、M Countdown 的舞台与一位。"
+    },
+    {
+      "slug": "concerts-tours",
+      "name": "演唱会与巡演",
+      "group": "genre",
+      "tags": [
+        "演唱会",
+        "见面会"
+      ],
+      "definition": "演唱会、世界巡演与粉丝见面会的公布和举行。"
+    }
+  ]
+}
