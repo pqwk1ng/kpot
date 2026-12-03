@@ -32,7 +32,7 @@ docker compose up -d
 
 本地开发与测试见 `docs/deploy.md`；改完代码至少跑 `npm run typecheck`、后端测试与 `npm run build -w @aihot/web`（见 `AGENTS.md`）。
 
-注意：OG 分享图字体（Noto Sans SC 400/700）未随仓库附带，需要时将字体文件放入 `assets/og-fonts/`；品牌图标在 `site/brand/`。
+OG 分享图字体（Noto Sans SC 400/700）在 `assets/og-fonts/`，品牌图标在 `site/brand/`。
 
 ## 致谢与协议
 
