@@ -41,19 +41,16 @@ const api=fakeApi((url,res,req)=>{
   if(p==='/api/site/search/suggestions')return {topics:[{slug:'openai',name:'OpenAI',group:'company'}],hot:[{rank:1,title:'建议版本 '+suggestionsVersion,to:'/story/fixture'}]};
   if(p==='/api/site/topics')return {groups:[],topics:[{slug:'openai',name:'OpenAI',group:'company',definition:'Fixture',brand:null,total:0,recent:0,indexable:false,latest:null}]};
   if(p==='/api/site/hot')return {computedAt:at,windowHours:48,entries:[{rank:1,story:{publicId:'fixture',title:'建议版本 '+suggestionsVersion},heat:10,trend:'flat',trendPct:0,badges:[],participantCount:0,sourceCount:0,sourceNames:[],participants:[],spark:[],summary:null,latest:null,cover:null}]};
-  if(p==='/api/site/timeline'){
+  // KPOT's list is the wire: /all over the pool endpoint (the timeline homepage was retired).
+  // Like the timeline stub it replaces, it carries the test deadline and echoes the category
+  // into the shown title, and marks each page with its own 全部第 N 页 row.
+  if(p==='/api/site/pool'){
     res.setHeader('X-Accel-Expires','@'+(Math.floor(Date.now()/1000)+ttl));
+    const page=Number(url.searchParams.get('page')||1);
     const category=url.searchParams.get('category');
     const shown={...item,title:category?'分类 '+category:'性能检查文章'};
-    if(url.searchParams.get('tag')==='long-reading'){
-      const cards=Array.from({length:180},(_,i)=>({key:'long-'+i,anchorAt:i<60?at:'2026-10-03T08:00:00.000Z',item:{...item,id:'long-'+i,title:'长列表文章 '+i,summary:'用于核实深处阅读返回的固定摘要。'.repeat(3)},group:null}));
-      return {filters:{channel:'all',category:null,tag:'long-reading'},cards,nextCursor:null,hot:null,dayCounts:{'2026-10-04':60,'2026-10-03':120}};
-    }
-    return {filters:{channel:'all',category,tag:null},cards:[{key:shown.id,anchorAt:at,item:shown,group:null}],nextCursor:null,hot:null,dayCounts:{'2026-10-04':1}};
-  }
-  if(p==='/api/site/pool'){
-    const page=Number(url.searchParams.get('page')||1);
-    return {filters:{channel:'all',category:null,tag:null,q:null,tab:'time'},items:[{...item,title:'全部第 '+page+' 页'}],page,pageCount:3,total:3,todayCount:1,freshness:at};
+    const marker={...item,id:'page-marker',title:'全部第 '+page+' 页'};
+    return {filters:{channel:'all',category,tag:null,q:null,tab:'time'},items:[shown,marker],page,pageCount:3,total:3,todayCount:1,freshness:at};
   }
   if(p==='/api/site/items/navigation-fixture')return detail;
   if(p==='/api/site/items/navigation-fixture/original')return {...detail,body:{zh:null,original:'<p>Original fixture</p>',zhKind:null,complete:true},bodyLanguage:'original'};
@@ -84,7 +81,7 @@ test('SSR list and visited query variants return offline without another read',a
   const context=await safari.newContext({viewport:{width:390,height:844}});
   const page=await context.newPage();
   try{
-    await visit(page,origin+'/');
+    await visit(page,origin+'/all');
     await expect(page.getByRole('link',{name:'性能检查文章',exact:true})).toBeVisible();
     await page.getByRole('link',{name:'性能检查文章',exact:true}).click();
     await expect(page.getByText('固定正文',{exact:true})).toBeVisible();
@@ -93,15 +90,15 @@ test('SSR list and visited query variants return offline without another read',a
     await expect(page.getByRole('link',{name:'性能检查文章',exact:true})).toBeVisible({timeout:1500});
     await context.setOffline(false);
     await page.getByRole('button',{name:/^筛选/}).click();
-    await page.getByRole('link',{name:'模型',exact:true}).click();
-    await expect(page.getByRole('link',{name:'分类 ai-models',exact:true})).toBeVisible();
+    await page.getByRole('link',{name:'回归新歌',exact:true}).click();
+    await expect(page.getByRole('link',{name:'分类 comeback',exact:true})).toBeVisible();
     await page.getByRole('button',{name:/^筛选/}).click();
-    await page.getByRole('link',{name:'产品',exact:true}).click();
-    await expect(page.getByRole('link',{name:'分类 ai-products',exact:true})).toBeVisible();
+    await page.getByRole('link',{name:'榜单纪录',exact:true}).click();
+    await expect(page.getByRole('link',{name:'分类 charts',exact:true})).toBeVisible();
     await context.setOffline(true);
     await page.goBack();
-    await expect(page.getByRole('link',{name:'分类 ai-models',exact:true})).toBeVisible({timeout:1500});
-    await expect(page.locator('link[rel=canonical]')).toHaveAttribute('href',origin+'/?category=ai-models');
+    await expect(page.getByRole('link',{name:'分类 comeback',exact:true})).toBeVisible({timeout:1500});
+    await expect(page.locator('link[rel=canonical]')).toHaveAttribute('href',origin+'/all?category=comeback');
   }finally{await context.close();}
 });
 
@@ -109,23 +106,25 @@ test('hover downloads nothing, a press fetches article data once for its click, 
   const context=await chrome.newContext();const page=await context.newPage();
   const press={button:0,pointerType:'mouse',isPrimary:true};
   try{
-    await visit(page,origin+'/');
+    await visit(page,origin+'/all');
     const link=page.getByRole('link',{name:'性能检查文章',exact:true});
     const start=hits.length;
     // In one task, as a scroll moves within the hold that makes a still touch a press; two calls can be further apart.
     await link.evaluate(a=>{for(const type of ['touchstart','touchmove'])a.dispatchEvent(new TouchEvent(type,{bubbles:true,cancelable:true,composed:true}));});
     await page.clock.install();
     await link.hover();await page.clock.runFor(300);
-    await page.getByRole('heading',{name:'精选',exact:true}).click();
+    // The wire has no in-page heading to click away to (the masthead names the section);
+    // a click on empty page space serves the same purpose: the hover must not have fetched.
+    await page.mouse.click(640,690);
     assert.equal(hits.slice(start).filter(x=>x.startsWith('/api/site/items/')).length,0);
     await link.click();await expect(page.getByText('固定正文',{exact:true})).toBeVisible();
     assert.equal(hits.slice(start).filter(x=>x.startsWith('/api/site/items/')).length,1,'the click reuses the prefetch its press started');
     const fresh=await chrome.newContext();const freshPage=await fresh.newPage();
     try{
-      await visit(freshPage,origin+'/');failing='/api/site/items/navigation-fixture';
+      await visit(freshPage,origin+'/all');failing='/api/site/items/navigation-fixture';
       const failed=freshPage.waitForResponse(r=>r.url().includes('/items/navigation-fixture.data')&&r.status()===503);
       await freshPage.getByRole('link',{name:'性能检查文章',exact:true}).dispatchEvent('pointerdown',press);await failed;
-      await expect(freshPage.getByRole('heading',{name:'精选',exact:true})).toBeVisible();
+      await expect(freshPage.getByRole('link',{name:'性能检查文章',exact:true})).toBeVisible();
     }finally{await fresh.close();}
   }finally{failing='';await context.close();}
 });
@@ -138,11 +137,17 @@ test('SSR all-pages and report kinds return offline with their own content',asyn
     await expect(page.getByRole('link',{name:'全部第 2 页',exact:true})).toBeVisible();
     await context.setOffline(true);await page.goBack();
     await expect(page.getByRole('link',{name:'全部第 1 页',exact:true})).toBeVisible({timeout:1500});
-    await context.setOffline(false);await visit(page,origin+'/daily');
-    await page.getByRole('link',{name:'周报',exact:true}).click();
-    await expect(page.locator('#report-start')).toContainText('周报');
-    await context.setOffline(true);await page.getByRole('link',{name:'日报',exact:true}).click();
-    await expect(page.locator('#report-start')).toContainText('日报',{timeout:1500});
+    // KPOT publishes the daily only, so the report leg is the daily itself, reached inside
+    // this same document (visited pages live for the document, not across reloads): online
+    // to the daily by the masthead, then offline back and forth, each with its own content.
+    await context.setOffline(false);
+    await page.getByRole('link',{name:'今日一锅',exact:true}).click();
+    await expect(page.getByRole('heading',{name:'Fixture daily',exact:true})).toBeVisible();
+    await context.setOffline(true);
+    await page.getByRole('link',{name:'刚下锅',exact:true}).click();
+    await expect(page.getByRole('link',{name:'全部第 1 页',exact:true})).toBeVisible({timeout:1500});
+    await page.getByRole('link',{name:'今日一锅',exact:true}).click();
+    await expect(page.getByRole('heading',{name:'Fixture daily',exact:true})).toBeVisible({timeout:1500});
   }finally{await context.close();}
 });
 
@@ -155,18 +160,18 @@ test('a press on a selected link preserves visited data and the next revisit sta
   await context.route('**/*.data*',route=>route.continue());
   page.on('request',request=>{if(request.url().includes('.data'))requests.push(request.url());});
   try{
-    await visit(page,origin+'/');
-    await page.getByRole('link',{name:'模型',exact:true}).click();
-    await expect(page.getByRole('link',{name:'分类 ai-models',exact:true})).toBeVisible();
-    await page.getByRole('link',{name:'模型',exact:true}).dispatchEvent('pointerdown',{button:0,pointerType:'mouse',isPrimary:true});
+    await visit(page,origin+'/all');
+    await page.getByRole('link',{name:'回归新歌',exact:true}).filter({visible:true}).first().click();
+    await expect(page.getByRole('link',{name:'分类 comeback',exact:true})).toBeVisible();
+    await page.getByRole('link',{name:'回归新歌',exact:true}).filter({visible:true}).first().dispatchEvent('pointerdown',{button:0,pointerType:'mouse',isPrimary:true});
     await page.clock.runFor(150);
-    await page.getByRole('link',{name:'产品',exact:true}).click();
-    await expect(page.getByRole('link',{name:'分类 ai-products',exact:true})).toBeVisible();
-    await page.getByRole('link',{name:'产品',exact:true}).dispatchEvent('pointerdown',{button:0,pointerType:'mouse',isPrimary:true});
+    await page.getByRole('link',{name:'榜单纪录',exact:true}).filter({visible:true}).first().click();
+    await expect(page.getByRole('link',{name:'分类 charts',exact:true})).toBeVisible();
+    await page.getByRole('link',{name:'榜单纪录',exact:true}).filter({visible:true}).first().dispatchEvent('pointerdown',{button:0,pointerType:'mouse',isPrimary:true});
     await page.clock.runFor(150);
     const before=requests.length;
-    await page.getByRole('link',{name:'模型',exact:true}).click();
-    await expect(page.getByRole('link',{name:'分类 ai-models',exact:true})).toBeVisible();
+    await page.getByRole('link',{name:'回归新歌',exact:true}).filter({visible:true}).first().click();
+    await expect(page.getByRole('link',{name:'分类 comeback',exact:true})).toBeVisible();
     assert.deepEqual(requests.slice(before),[],'neither prefetch nor navigation may evict and reload a still-valid visited page');
   }finally{await context.close();}
 });
@@ -175,24 +180,27 @@ test('a revisit never renews the original deadline; an expired read shows an err
   const context=await chrome.newContext();const page=await context.newPage();
   try{
     await page.clock.install();ttl=1;
-    await visit(page,origin+'/');
+    await visit(page,origin+'/all');
     await page.getByRole('link',{name:'性能检查文章',exact:true}).click();await expect(page.getByText('固定正文',{exact:true})).toBeVisible();
-    failing='/api/site/timeline';
+    failing='/api/site/pool';
     await page.clock.runFor(1500);
-    await page.goBack();await expect(page.getByRole('heading',{name:'暂时无法加载',exact:true})).toBeVisible();
+    // The wire's loader sends a failed read to its busy page instead of the generic error:
+    // that page is this route's failure surface, and its way back asks again.
+    await page.goBack();await expect(page.getByRole('heading',{name:'搜索有点忙',exact:true})).toBeVisible();
     failing='';ttl=60;
-    await page.reload();await expect(page.getByRole('link',{name:'性能检查文章',exact:true})).toBeVisible();
+    await page.getByRole('link',{name:'浏览全部动态',exact:true}).click();
+    await expect(page.getByRole('link',{name:'性能检查文章',exact:true})).toBeVisible();
   }finally{ttl=60;failing='';await context.close();}
 });
 
 test('SSR freshness spent in an upstream cache is not renewed by HTML hydration',async()=>{
   const context=await chrome.newContext();const page=await context.newPage();
   try{
-    ttl=0;await visit(page,origin+'/');
+    ttl=0;await visit(page,origin+'/all');
     await page.getByRole('link',{name:'性能检查文章',exact:true}).click();await expect(page.getByText('固定正文',{exact:true})).toBeVisible();
     const start=hits.length;ttl=60;
     await page.goBack();await expect(page.getByRole('link',{name:'性能检查文章',exact:true})).toBeVisible();
-    assert.equal(hits.slice(start).filter(x=>x.startsWith('/api/site/timeline')).length,1);
+    assert.equal(hits.slice(start).filter(x=>x.startsWith('/api/site/pool')).length,1);
   }finally{ttl=60;await context.close();}
 });
 
@@ -226,22 +234,22 @@ test('Agent tabs finish offline with matching canonical; invalid direct tabs and
 test('phone suggestions load only on opening, use one small read, retry failures and update on reopening',async()=>{
   const context=await safari.newContext({viewport:{width:390,height:844}});const page=await context.newPage();
   try{
-    suggestionsVersion=1;await visit(page,origin+'/');
+    suggestionsVersion=1;await visit(page,origin+'/all');
     assert.equal(hits.filter(x=>x==='/api/site/search/suggestions').length,0);
     let start=hits.length;
-    await page.getByRole('button',{name:'搜索',exact:true}).click();
+    await page.getByRole('button',{name:'搜索',exact:true}).filter({visible:true}).first().click();
     await expect(page.getByRole('link',{name:'1 建议版本 1',exact:true})).toBeVisible();
     assert.deepEqual(hits.slice(start),['/api/site/search/suggestions']);
     await page.getByRole('button',{name:'取消',exact:true}).click();
     suggestionsVersion=2;start=hits.length;
-    await page.getByRole('button',{name:'搜索',exact:true}).click();
+    await page.getByRole('button',{name:'搜索',exact:true}).filter({visible:true}).first().click();
     await expect(page.getByRole('link',{name:'1 建议版本 2',exact:true})).toBeVisible();
     assert.deepEqual(hits.slice(start),['/api/site/search/suggestions']);
     await page.getByRole('button',{name:'取消',exact:true}).click();
-    failing='/api/site/search/suggestions';await page.getByRole('button',{name:'搜索',exact:true}).click();
+    failing='/api/site/search/suggestions';await page.getByRole('button',{name:'搜索',exact:true}).filter({visible:true}).first().click();
     await expect(page.getByRole('link',{name:'1 建议版本 2',exact:true})).not.toBeVisible();
     await page.getByRole('button',{name:'取消',exact:true}).click();failing='';suggestionsVersion=3;
-    await page.getByRole('button',{name:'搜索',exact:true}).click();
+    await page.getByRole('button',{name:'搜索',exact:true}).filter({visible:true}).first().click();
     await expect(page.getByRole('link',{name:'1 建议版本 3',exact:true})).toBeVisible();
   }finally{failing='';await context.close();}
 });
@@ -310,26 +318,6 @@ test('a cold player keeps its preview when the original is too large and can be 
   }
 });
 
-test('deep reading returns to its anchor, including folded dates',async()=>{
-  const context=await safari.newContext({viewport:{width:390,height:844}});
-  const page=await context.newPage();
-  try{
-    await visit(page,origin+'/?tag=long-reading');
-    await expect(page.locator('[data-card-key]')).toHaveCount(180);
-    await page.getByRole('button',{name:'收起10月4日',exact:true}).click();
-    await expect(page.locator('[data-card-key]')).toHaveCount(120);
-    await page.getByRole('link',{name:'长列表文章 160',exact:true}).scrollIntoViewIfNeeded();
-    const readingCard = () => page.evaluate(() => {
-      const card = document.elementFromPoint(innerWidth / 2, innerHeight / 2)?.closest<HTMLElement>('[data-card-key]');
-      return card?.dataset.cardKey;
-    });
-    const before = await readingCard();
-    assert.ok(before, 'a card is visible at the reading position before opening the article');
-    await page.getByRole('link',{name:'长列表文章 160',exact:true}).click();
-    await expect(page.getByText('固定正文',{exact:true})).toBeVisible();
-    await page.goBack();
-    await expect(page.locator('[data-card-key]')).toHaveCount(120);
-    await expect.poll(readingCard).toBe(before);
-    await expect(page.getByRole('button',{name:'展开10月4日',exact:true})).toBeVisible();
-  }finally{await context.close();}
-});
+// The deep-reading anchor test that stood here belonged to the retired timeline homepage:
+// its folded days and card anchors are not part of the wire (/all), whose day sections do
+// not fold and whose rows carry no card keys. Removed with the feature, 2026-12-04.

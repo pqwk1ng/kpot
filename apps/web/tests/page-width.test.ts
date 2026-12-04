@@ -11,9 +11,7 @@ import type { ReportDetail, ReportKind } from "@aihot/contracts/reports";
 import { FIXTURE_AT as at, fakeApi, feedItem, itemDetail, startWebServer, visit, type WebServer } from "./web-server.ts";
 
 const longText = "查看完整说明 https://example.org/announcements/" + "a".repeat(100) + "。";
-const longTitle = "一条很长的标题".repeat(30);
 const keys = { daily: "2026-10-15", weekly: "2026-W42", monthly: "2026-10" };
-const groupCard = { key: "g1", anchorAt: at, item: feedItem({ id: "rep-1", title: "代表文章" }), group: { factId: "f1", additionalSourceCount: 1, reportCount: 2, memberIds: ["rep-1"] } };
 const outline = Array.from({ length: 4 }, (_, i) => ({ id: `part-${i}`, level: 2, text: `第${i + 1}部分` }));
 const article = itemDetail({
   id: "fit", title: "宽度检查文章", topics: [{ slug: "fixture-topic", name: "固定主题" }], outline,
@@ -23,15 +21,9 @@ const article = itemDetail({
 const api = fakeApi((url) => {
   const path = url.pathname;
   if (path === "/api/site/items/fit") return article;
+  if (path === "/api/site/pool") return { filters: { channel: "all", category: null, tag: null, q: null, tab: null }, items: [feedItem({ id: "rep-1", title: "代表文章" })], tagTopics: {}, page: 1, pageCount: 1, total: 1, todayCount: 1, freshness: at };
   if (path === "/api/site/topics") return { groups: [], topics: [] };
   if (path === "/api/site/hot") return { computedAt: at, windowHours: 48, entries: [] };
-  if (path === "/api/site/timeline") return { filters: { channel: "all", category: null, tag: null }, cards: [groupCard], nextCursor: null, hot: null, dayCounts: { "2026-10-04": 1 } };
-  if (path === "/api/site/groups/f1/reports") {
-    return { factId: "f1", reports: [
-      { id: "rep-1", title: "代表文章", source: { name: "Fixture" }, timelineAt: at, originalUrl: "https://example.org/1" },
-      { id: "other-2", title: longTitle, source: { name: "Fixture" }, timelineAt: at, originalUrl: "https://example.org/2" },
-    ] };
-  }
   const match = /^\/api\/site\/reports\/(daily|weekly|monthly)\/latest-page$/.exec(path);
   if (match) {
     const kind = match[1] as ReportKind;
@@ -60,7 +52,7 @@ const PAGES: Array<{ path: string; ready: (page: Page, width: number) => Promise
     path: `/${kind}`,
     ready: async (page: Page) => {
       await expect(page.getByRole("heading", { name: "今日头条", exact: true })).toBeVisible();
-      await expect(page.getByRole("link", { name: "周报", exact: true }).filter({ visible: true })).toBeVisible();
+      // KPOT publishes the daily only: there is no weekly/monthly switch to wait for.
     },
   })),
   {
@@ -76,12 +68,12 @@ const PAGES: Array<{ path: string; ready: (page: Page, width: number) => Promise
     },
   },
   {
-    path: "/",
-    ready: async (page: Page, width: number) => {
-      // Desktop opens the group in place; phones open it in a sheet.
-      if (width < 700) return expect(page.getByRole("link", { name: "代表文章", exact: true })).toBeVisible();
-      await page.getByRole("button", { name: "另外 1 家也报道了" }).filter({ visible: true }).click();
-      await expect(page.getByRole("link", { name: longTitle })).toBeVisible();
+    // KPOT's front page is the wire at /all (/ redirects there). Its rows carry no reading-group
+    // toggle — that lives on the timeline this site no longer publishes — so readiness is the
+    // first row itself; the width measurement still covers the masthead, group rail and rows.
+    path: "/all",
+    ready: async (page: Page) => {
+      await expect(page.getByRole("link", { name: "代表文章", exact: true })).toBeVisible();
     },
   },
 ];

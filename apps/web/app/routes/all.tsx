@@ -37,14 +37,17 @@ export async function loader({ request }: Route.LoaderArgs) {
   const tab = url.searchParams.get("tab") === "relevance" ? "relevance" : null;
   // Older deep-paging parameters (deep, anchorAt) still open a normal page.
   const page = Math.min(Math.max(Number.parseInt(url.searchParams.get("page") ?? "1", 10) || 1, 1), 50);
+  const upstream = new Headers();
   const data = await loadOr404<PoolResponse>(
     listPath(apiIn("/pool", locale), { ...filterParams(readFilters(url.searchParams)), q, tab, page: page > 1 ? page : null }),
     // The busy page keeps the search, so it can be tried again as it was.
-    { signal: request.signal, busyRedirect: localizePath(`/all/search-busy${url.search}`, locale) },
+    { signal: request.signal, busyRedirect: localizePath(`/all/search-busy${url.search}`, locale), responseHeaders: upstream },
   );
   // Past the last page of what there is: the last page, with the same search and filters.
   if (data.total > 0 && data.page > data.pageCount) throw redirect(localizePath(pageHref(url.searchParams, data.pageCount), locale));
-  return cachedPage(60, { data });
+  // The wire is the site's front page now: like the old homepage, its cache lifetime is clamped by
+  // the api's own deadline, so a withdrawal reaches readers when the api's copy expires.
+  return cachedPage(60, { data }, upstream);
 }
 
 export function meta({ loaderData, location }: Route.MetaArgs) {

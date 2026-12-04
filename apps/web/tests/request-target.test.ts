@@ -10,6 +10,7 @@ const upstreamPaths: string[] = [];
 const api = fakeApi((url, _res, req) => {
   upstreamPaths.push(req.url ?? "");
   if (url.pathname === "/api/site/timeline") return { cards: [], nextCursor: null, dayCounts: {}, hot: [], filters: { category: null, channel: null, tag: null } };
+  if (url.pathname === "/api/site/pool") return { filters: { channel: "all", category: null, tag: null, q: null, tab: null }, items: [], tagTopics: {}, page: 1, pageCount: 1, total: 0, todayCount: 0, freshness: new Date().toISOString() };
 });
 
 before(async () => { web = await startWebServer(api); });
@@ -30,14 +31,21 @@ function raw(path: string, method: "GET" | "HEAD") {
 }
 
 test("origin-form slashes keep the router's homepage and unknown-route semantics", async () => {
+  // KPOT's homepage is a redirect: / sends every visit, parameters included, to /all, the wire.
   for (const method of ["GET", "HEAD"] as const) {
     const home = await raw("/", method);
-    assert.equal(home.status, 200, web.logs());
-    for (const path of ["//", "////", "//?category=ai-models"]) {
+    assert.equal(home.status, 302, web.logs());
+    assert.equal(home.headers.location, "/all");
+    assert.equal(home.headers["cache-control"], "private, no-store");
+    if (method === "HEAD") assert.equal(home.body, "");
+    const wire = await raw("/all", method);
+    assert.equal(wire.status, 200, web.logs());
+    assert.match(wire.headers["cache-control"] ?? "", /^public, max-age=\d+, s-maxage=\d+, must-revalidate$/);
+    for (const [path, target] of [["//", "/all"], ["////", "/all"], ["//?category=comeback", "/all?category=comeback"]] as const) {
       const res = await raw(path, method);
-      assert.equal(res.status, 200, `${method} ${path}: ${web.logs()}`);
-      assert.equal(res.headers["content-type"], home.headers["content-type"]);
-      assert.match(res.headers["cache-control"] ?? "", /^public, max-age=\d+, s-maxage=\d+, must-revalidate$/);
+      assert.equal(res.status, 302, `${method} ${path}: ${web.logs()}`);
+      assert.equal(res.headers.location, target);
+      assert.equal(res.headers["cache-control"], "private, no-store");
       if (method === "HEAD") assert.equal(res.body, "");
     }
     for (const path of ["/unknown-page", "//unknown-page", "//evil.invalid/unknown-page", "//unknown-page.data?token=private"]) {
