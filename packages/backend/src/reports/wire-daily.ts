@@ -10,6 +10,7 @@ import { addDays, beijingAt, beijingDate, beijingTime } from "@aihot/contracts/t
 import { sql } from "../db.ts";
 import { isRelease } from "../editorial/vocabulary.ts";
 import { emit } from "../modules.ts";
+import { PUBLIC_ITEM_COLUMNS } from "../publication/items.ts";
 import { wireDisplayGate } from "../publication/pool.ts";
 import { representativePriority } from "../publication/representative.ts";
 import { sectionKeyOf, SECTIONS, type DailyEntry } from "./edition.ts";
@@ -23,6 +24,7 @@ const HIGHLIGHTS = 3;
 
 interface WireRow {
   id: string; title: string; summary: string | null; url: string; category: string | null; tags: string[];
+  published_at: Date | null;
   first_party: boolean; wire_at: Date;
   source_id: string; source_name: string; source_kind: string; source_tier: string;
 }
@@ -93,9 +95,9 @@ export async function composeWireDaily(date: string, reason?: string): Promise<{
   // merely eligible would carry the model line's off-topic stock (a US pop tour led the
   // 2026-12-03 issue) that the wire itself already hides.
   const rows = await sql<WireRow[]>`
-    SELECT p.article_id AS id, p.title, p.summary, p.url, p.category, p.tags, (s.tier = 'T1') AS first_party,
+    SELECT ${PUBLIC_ITEM_COLUMNS}, p.tags, (s.tier = 'T1') AS first_party,
       coalesce(p.published_at, p.timeline_at) AS wire_at,
-      s.id AS source_id, s.name AS source_name, s.kind AS source_kind, s.tier AS source_tier
+      s.id AS source_id, s.kind AS source_kind, s.tier AS source_tier
     FROM publications p JOIN sources s ON s.id = p.source_id
     WHERE p.visibility = 'public' AND p.eligible AND NOT p.backfill
       AND coalesce(p.published_at, p.timeline_at) >= ${start} AND coalesce(p.published_at, p.timeline_at) < ${end}

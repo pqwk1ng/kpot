@@ -125,7 +125,7 @@ test("feed navigation in both languages shares the same functional links across 
 });
 
 test("filtered feeds keep their exact content address but leave indexing to the public landing pages", async () => {
-  for (const base of ["/", "/all"]) for (const query of ["channel=news", "category=comeback", "tag=%E5%9B%9E%E5%BD%92", "channel=x&category=charts&tag=%E5%9B%9E%E5%BD%92"]) {
+  for (const base of ["/all"]) for (const query of ["channel=news", "category=comeback", "tag=%E5%9B%9E%E5%BD%92", "channel=x&category=charts&tag=%E5%9B%9E%E5%BD%92"]) {
     const $ = await page(`${base}?${query}&utm_source=fixture&anchorAt=old&deep=1`);
     assert.equal($("meta[name=robots]").attr("content"), "noindex, follow", `${base}?${query}`);
     assert.equal($("link[rel=canonical]").attr("href"), `${web.origin}${base}?${query}`);
@@ -137,7 +137,7 @@ test("filtered feeds keep their exact content address but leave indexing to the 
 });
 
 test("ordinary feed pages remain indexable and normalize ignored parameters", async () => {
-  for (const [requested, canonical] of [["/?channel=invalid&category=invalid&tag=%20&utm_source=fixture", "/"], ["/all?channel=all&tab=relevance&anchorAt=old&utm_source=fixture", "/all"]]) {
+  for (const [requested, canonical] of [["/all?channel=invalid&category=invalid&tag=%20&utm_source=fixture", "/all"], ["/all?channel=all&tab=relevance&anchorAt=old&utm_source=fixture", "/all"]]) {
     const $ = await page(requested!);
     assert.equal($("meta[name=robots]").attr("content"), "max-image-preview:large");
     assert.equal($("link[rel=canonical]").attr("href"), `${web.origin}${canonical}`);

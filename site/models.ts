@@ -71,21 +71,18 @@ export const PRESETS: Record<string, ModelPreset> = {
  * 每一步默认用的模型（步骤见后台“模型与评测”页），值是上面的名字或 default。没写的步骤用 default。
  * 例：{ score: "glm-5.3-flash-selection", groupReview: "mimo-v2.6-flash" }
  *
- * KPOT 内测（全免费组合，2026-11-28 定，Groq 因区域封锁弃用）：智谱两个免费模型按并发分工，
- * 归组复核换 Gemini 免费层。步骤名与 CAPABILITIES（packages/backend/src/editorial/models.ts）
- * 一一对应。部署时可用同名环境变量（SCORE_MODEL 等）或后台“模型与评测”页覆盖这里。
+ * KPOT 内测的模型分工（全免费组合，2026-11-28 定，Groq 因区域封锁弃用）：智谱两个免费模型
+ * 按并发分工，由部署环境变量钉住（见下方 DEFAULTS 的注释），不写进这张默认表。
+ * 步骤名与 CAPABILITIES（packages/backend/src/editorial/models.ts）一一对应。
  */
 export const DEFAULTS: Record<string, string> = {
-  prefilter: "zhipu-glm-4-flash", // 精选预筛：量大、活轻，要并发
-  score: "zhipu-glm-4-flash", // 精选评分：每条独立打两次分，并发约 5 的它才扛得住
-  understand: "zhipu-glm-4.7-flash", // 内容理解（标题/摘要/推荐理由）：写作活，量小，用质量更好的
-  summarize: "zhipu-glm-4-flash", // 其余文章的短标题摘要：量大，放 flash-250414
-  wording: "zhipu-glm-4-flash", // 改用词：轻活（词表为空时这步闲置）
-  structure: "zhipu-glm-4-flash", // 结构抽取：结构化输出，活轻
-  group: "zhipu-glm-4-flash", // 事件归组：判断关系，活轻但量不小
-  groupReview: "zhipu-glm-4.7-flash", // 归组复核：内测部署在腾讯云境内机，Gemini 不可达，改用智谱 4.7（与归组主步的 4-flash 不同模型，保留交叉复核效果）；将来迁海外机可改回 gemini-flash-lite
-  digest: "zhipu-glm-4.7-flash", // 事件综述：写作活，量小
-  report: "zhipu-glm-4.7-flash", // 周报月报总述：写作活，量小
-  translate: "zhipu-glm-4.7-flash", // 翻译（韩文→中文为主）：写作活
-  feedback: "zhipu-glm-4-flash", // 反馈筛选：轻活
+  // KPOT 不在这里写死步骤模型：框架的测试是按「步骤无默认、由 tests/setup.ts 给每步指定
+  // 具名预设并各自打桩」设计的，写死会让测试里的打桩对不上号（2026-12-04 CI 修复时查实：
+  // 后端测试大面积报 “Model zhipu-glm-4-flash is not configured” 就是这张表引起的）。
+  // 本站的免费模型分工改由部署环境变量钉住（服务器 .env，解析顺序 管理员开关 > 环境变量 > 这里），
+  // 与此前写死时的实际生效值完全一致：
+  //   PREFILTER_MODEL / SCORE_MODEL / SUMMARIZE_MODEL / WORDING_MODEL / STRUCTURE_MODEL /
+  //   GROUP_MODEL / FEEDBACK_MODEL = zhipu-glm-4-flash（量大、活轻，靠并发）
+  //   UNDERSTAND_MODEL / GROUP_REVIEW_MODEL / DIGEST_MODEL / REPORT_MODEL /
+  //   TRANSLATE_MODEL = zhipu-glm-4.7-flash（写作类，量小，用质量更好的）
 };

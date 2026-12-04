@@ -180,7 +180,7 @@ export const FeedItem = memo(function FeedItem({ item, group, filters, read = fa
           {t("另有报道：", "Also reported by: ")}
           {item.alsoReportedBy.map((r, i) => (
             <span key={`${r.source}-${r.url}`}>
-              {i > 0 && "、"}
+              {i > 0 && t("、", ", ")}
               <a href={r.url} target="_blank" rel="noopener noreferrer" title={r.title} className="text-ink-3 transition-colors hover:text-accent">
                 {r.source}
               </a>

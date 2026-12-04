@@ -22,7 +22,11 @@
       "name": "BTS",
       "group": "company",
       "entityId": "bts",
-      "definition": "BTS 的回归、舞台、榜单、颁奖与官方动态。"
+      "definition": "BTS 的回归、舞台、榜单、颁奖与官方动态。",
+      "aliases": [
+        "防弹少年团",
+        "방탄소년단"
+      ]
     },
     {
       "slug": "blackpink",

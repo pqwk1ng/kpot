@@ -7,7 +7,7 @@ import markUrl from "./mark.png";
 
 /** The emblem on its own cream tile; it keeps its artwork background so it reads on both themes. */
 export function LogoMark({ className = "", style }: { className?: string; style?: React.CSSProperties }) {
-  return <img src={markUrl} alt="" aria-hidden="true" className={`rounded-[24%] ${className}`} style={style} draggable={false} />;
+  return <img src={markUrl} alt="" aria-hidden="true" className={`rounded-control ${className}`} style={style} draggable={false} />;
 }
 
 export function Wordmark({ size = 24, className = "", title = SITE.name }: { size?: number; className?: string; title?: string }) {

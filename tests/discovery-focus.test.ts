@@ -77,7 +77,7 @@ before(async () => {
     (${source},'Focus','rss','T1','editorial'),
     (${sourceB},'Focus B','rss','T1','editorial')`;
   // A topic of three pages, all of it older than the news window.
-  for (let n = 0; n < 45; n++) await report(`topic-${n}`, { at: ago(240 + n), body: long, tags: ["entity:minimax"] });
+  for (let n = 0; n < 45; n++) await report(`topic-${n}`, { at: ago(240 + n), body: long, tags: ["entity:aespa"] });
   Object.assign(ids, {
     long: await report("long", { at: ago(1), body: long }),
     noBody: await report("no-body", { at: ago(1) }),
@@ -132,11 +132,11 @@ async function file(name: string) {
 
 test("neither the sitemap nor notifications list a topic's archive pages", async () => {
   const topics = urls(await file("topics"));
-  assert.ok(topics.includes("/topics/minimax"));
-  assert.ok(!topics.some((path) => path.startsWith("/topics/minimax/page/")), "archive pages are reached from the topic page");
+  assert.ok(topics.includes("/topics/aespa"));
+  assert.ok(!topics.some((path) => path.startsWith("/topics/aespa/page/")), "archive pages are reached from the topic page");
   const inventory = (await loadDiscoveryEntries(new Date())).map((e) => e.loc);
-  assert.ok(inventory.includes("/topics/minimax"));
-  assert.ok(!inventory.some((path) => path.startsWith("/topics/minimax/page/")), "archive pages are noindex: no engine is asked to fetch them");
+  assert.ok(inventory.includes("/topics/aespa"));
+  assert.ok(!inventory.some((path) => path.startsWith("/topics/aespa/page/")), "archive pages are noindex: no engine is asked to fetch them");
 });
 
 test("a page whose own text is a summary's worth is kept from Google only, and from the sitemap", async () => {

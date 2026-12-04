@@ -8,7 +8,7 @@ import { ENGLISH } from "@aihot/contracts/english";
 import { beijingTime } from "@aihot/contracts/time";
 import { cachedPage, loadOr404, pagePathname } from "../lib/api.server";
 import { pageReuse } from "../lib/page-reuse";
-import { feedListPath, filterParams, hasFeedFilters, itemListLd, listPath, pageMeta, readFilters } from "../lib/seo";
+import { feedListPath, filterParams, hasFeedFilters, itemListLd, listPath, pageMeta, readFilters, siteLd } from "../lib/seo";
 import { ActiveFilters, CategoryTabs, FeedBar, FilterButton, SearchField, TagClear } from "../features/feed/Filters";
 import { StageHero } from "../features/feed/StageHero";
 import { GroupRail } from "../features/feed/GroupRail";
@@ -71,7 +71,7 @@ export function meta({ loaderData, location }: Route.MetaArgs) {
     ),
     path,
     noindex,
-    jsonLd: noindex ? undefined : itemListLd(path, title, loaderData?.data.items.map((i) => i.title) ?? [], locale),
+    jsonLd: noindex ? undefined : [...siteLd(locale), itemListLd(path, title, loaderData?.data.items.map((i) => i.title) ?? [], locale)],
   });
 }
 
@@ -109,6 +109,8 @@ export default function AllPage() {
 
   return (
     <div className="pb-6">
+      {/* No visible in-page title (Wave, 2026-11-29); the page still carries one accessible heading. */}
+      <h1 className="sr-only">{t("刚下锅", "Fresh from the wire")}</h1>
       {/* Phones: the feed bar, or for a search the query (tap to change it) and back to 全部. */}
       {f.q ? (
         <PhoneBar
