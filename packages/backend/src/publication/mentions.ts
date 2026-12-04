@@ -11,7 +11,9 @@ import { TOPICS } from "./topics.ts";
 function companyTargets(): MentionTarget[] {
   return TOPICS.filter((t) => t.group === "company").map((t) => ({
     href: `/topics/${t.slug}`,
-    names: [...new Set([...t.aliases.filter((a) => a !== t.slug), ...(t.entityId ? ENTITIES[t.entityId]?.orgNames ?? [] : [])])],
+    // The name goes in on its own line: the loaded aliases hold the slug and the name side by side, and
+    // filtering the slug out must not take the name with it when the two are spelled the same (aespa).
+    names: [...new Set([t.name, ...t.aliases.filter((a) => a !== t.slug), ...(t.entityId ? ENTITIES[t.entityId]?.orgNames ?? [] : [])])],
   }));
 }
 
