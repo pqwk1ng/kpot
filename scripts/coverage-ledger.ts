@@ -2,6 +2,7 @@
 // which produced nothing — so a gap is a number, not a feeling. Read-only; prints Markdown.
 //   node --env-file=.env scripts/coverage-ledger.ts [YYYY-MM-DD]   (default: yesterday, Beijing)
 import { closeDb, sql } from "@aihot/backend/db";
+import { addDays, beijingDate, beijingMidnight } from "@aihot/contracts/time";
 
 /** Holes known outside the numbers: sources that cannot produce until something else changes.
  * Mirror of the list kept in ~/workspace/kpot/SOURCES_NOTES.md — keep the two in step. */
@@ -14,9 +15,9 @@ const KNOWN_HOLES: Array<[string, string]> = [
 ];
 
 const arg = process.argv[2];
-const day = arg ?? new Date(Date.now() + 8 * 3600_000 - 24 * 3600_000).toISOString().slice(0, 10);
+const day = arg ?? addDays(beijingDate(Date.now()), -1);
 if (!/^\d{4}-\d{2}-\d{2}$/.test(day)) { console.error("usage: coverage-ledger.ts [YYYY-MM-DD]"); process.exit(1); }
-const from = new Date(`${day}T00:00:00+08:00`);
+const from = beijingMidnight(day);
 const to = new Date(from.getTime() + 24 * 3600_000);
 
 interface Row {
