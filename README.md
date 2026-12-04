@@ -1,5 +1,7 @@
 # KPOT · K-pop 热点日报
 
+[![Check](https://github.com/pqwk1ng/kpot/actions/workflows/check.yml/badge.svg)](https://github.com/pqwk1ng/kpot/actions/workflows/check.yml)
+
 每天涮一锅最新韩流。KPOT 是一个公开的 K-pop 资讯站：从韩国娱乐公司官网、官方榜单、通讯社与专业媒体的一手信源持续抓取，经规则判定与机器直译后按发布时间上架——不做模型精选、不打分、不改写。
 
 在线站点：http://193.112.117.246:3000 （腾讯云试用机，IP 直达）
